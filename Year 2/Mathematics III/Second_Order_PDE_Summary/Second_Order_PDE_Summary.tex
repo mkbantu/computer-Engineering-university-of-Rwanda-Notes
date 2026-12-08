@@ -1,0 +1,1536 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.05cm,top=2.15cm,bottom=2.15cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,backgrounds,fit}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{lastpage}
+\usepackage{multicol}
+\usepackage{ragged2e}
+
+% ---------------------------------------------------------------------------
+% Colours and style
+% ---------------------------------------------------------------------------
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{teal}{HTML}{1F8A7A}
+\definecolor{amber}{HTML}{C98A12}
+\definecolor{coral}{HTML}{C5543F}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{grid}{HTML}{DDE4EC}
+\definecolor{pale}{HTML}{F6F8FB}
+\definecolor{paleteal}{HTML}{EFF8F6}
+\definecolor{paleamber}{HTML}{FDF6E7}
+\definecolor{palecoral}{HTML}{FCF0ED}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=teal,
+  citecolor=teal,
+  pdftitle={Solving Second-Order PDEs: Homogeneous and Non-Homogeneous},
+  pdfauthor={Mathematics for Engineers III},
+  pdfsubject={Second-order partial differential equations with constant coefficients}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Second-Order PDEs}
+\fancyhead[R]{\small\sffamily\color{slate}Mathematics for Engineers III}
+\fancyfoot[C]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\color{grid}\hrule width\headwidth height 0.4pt}
+
+\titleformat{\section}
+  {\sffamily\Large\bfseries\color{navy}}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus .3ex minus .2ex}{0.9ex}
+\titleformat{\subsection}
+  {\sffamily\large\bfseries\color{teal}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .2ex minus .1ex}{0.6ex}
+\titleformat{\subsubsection}
+  {\sffamily\normalsize\bfseries\color{navy}}{\thesubsubsection}{0.55em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0ex plus .2ex}{0.4ex}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\setlist[itemize]{leftmargin=1.35em,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.55em,itemsep=1.8pt,topsep=2pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.22}
+
+% ---------------------------------------------------------------------------
+% Boxes
+% ---------------------------------------------------------------------------
+\newtcolorbox{keybox}[1][Key idea]{
+  enhanced,breakable,
+  colback=navy!4,colframe=navy!75,
+  boxrule=0pt,leftrule=3.2pt,arc=1.2mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\sffamily\bfseries\small,title={#1},
+  attach boxed title to top left={xshift=2mm,yshift=-2mm},
+  boxed title style={colback=navy!75,colframe=navy!75,arc=1mm},
+  top=4.2mm
+}
+
+\newtcolorbox{methodbox}[1][Method]{
+  enhanced,breakable,
+  colback=white,colframe=teal!80,
+  boxrule=0.5pt,leftrule=3.2pt,arc=1.2mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\sffamily\bfseries\small,title={#1},
+  attach boxed title to top left={xshift=2mm,yshift=-2mm},
+  boxed title style={colback=teal!85,colframe=teal!85,arc=1mm},
+  top=4.2mm
+}
+
+\newtcolorbox{examplebox}[1][Worked example]{
+  enhanced,breakable,
+  colback=white,colframe=teal!55,
+  boxrule=0.5pt,leftrule=3.2pt,arc=1.2mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\sffamily\bfseries\small,title={#1},
+  attach boxed title to top left={xshift=2mm,yshift=-2mm},
+  boxed title style={colback=teal!70,colframe=teal!70,arc=1mm},
+  top=4.2mm
+}
+
+\newtcolorbox{warnbox}[1][Warning]{
+  enhanced,breakable,
+  colback=palecoral,colframe=coral!80,
+  boxrule=0.5pt,leftrule=3.2pt,arc=1.2mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\sffamily\bfseries\small,title={#1},
+  attach boxed title to top left={xshift=2mm,yshift=-2mm},
+  boxed title style={colback=coral!85,colframe=coral!85,arc=1mm},
+  top=4.2mm
+}
+
+\newtcolorbox{tipbox}[1][Exam tip]{
+  enhanced,breakable,
+  colback=paleamber,colframe=amber!85,
+  boxrule=0.5pt,leftrule=3.2pt,arc=1.2mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\sffamily\bfseries\small,title={#1},
+  attach boxed title to top left={xshift=2mm,yshift=-2mm},
+  boxed title style={colback=amber!90,colframe=amber!90,arc=1mm},
+  top=4.2mm
+}
+
+% ---------------------------------------------------------------------------
+% Macros
+% ---------------------------------------------------------------------------
+\newcommand{\Dx}{D_x}
+\newcommand{\Dy}{D_y}
+\newcommand{\Lop}{\mathcal{L}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdxy}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+
+\captionsetup{font=small,labelfont={sf,bf,color=navy},textfont={small,color=slate}}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+
+% ===========================================================================
+\begin{document}
+\sffamily\color{slate}
+
+% ---------------------------------------------------------------------------
+% Title page
+% ---------------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-6.35cm]current page.north east);
+  \fill[teal] ([yshift=-6.35cm]current page.north west) rectangle ([yshift=-6.62cm]current page.north east);
+  \fill[pale] (current page.south west) rectangle (current page.south east);
+
+  \node[anchor=west,text=white] at ([xshift=2.05cm,yshift=-1.55cm]current page.north west)
+    {\sffamily\bfseries\fontsize{12}{14}\selectfont MATHEMATICS FOR ENGINEERS III \quad\textbar\quad UNIT II};
+  \node[anchor=west,text=white] at ([xshift=2.05cm,yshift=-2.55cm]current page.north west)
+    {\sffamily\bfseries\fontsize{31}{34}\selectfont Solving Second-Order PDEs};
+  \node[anchor=west,text=white!92!navy] at ([xshift=2.05cm,yshift=-3.65cm]current page.north west)
+    {\sffamily\fontsize{14.5}{17}\selectfont Homogeneous and non-homogeneous equations};
+  \node[anchor=west,text=white!80!navy] at ([xshift=2.05cm,yshift=-4.25cm]current page.north west)
+    {\sffamily\fontsize{14.5}{17}\selectfont with constant coefficients};
+  \node[anchor=west,text=white!75!navy] at ([xshift=2.05cm,yshift=-5.35cm]current page.north west)
+    {\sffamily\fontsize{10.5}{13}\selectfont A visual summary with the operator method, inverse operators,\\ worked examples and an exam recipe};
+
+  % three chips
+  \node[fill=white,rounded corners=3mm,text=navy,font=\sffamily\bfseries\small,inner sep=4pt,minimum width=3.7cm]
+    at ([xshift=4.1cm,yshift=-7.55cm]current page.north west) {Auxiliary equation};
+  \node[fill=white,rounded corners=3mm,text=navy,font=\sffamily\bfseries\small,inner sep=4pt,minimum width=3.7cm]
+    at ([xshift=8.5cm,yshift=-7.55cm]current page.north west) {Inverse operators};
+  \node[fill=white,rounded corners=3mm,text=navy,font=\sffamily\bfseries\small,inner sep=4pt,minimum width=3.7cm]
+    at ([xshift=12.9cm,yshift=-7.55cm]current page.north west) {Worked solutions};
+\end{tikzpicture}
+
+\vspace*{8.2cm}
+\begin{minipage}{0.92\textwidth}
+\raggedright
+{\sffamily\bfseries\Large\color{navy} The one sentence to remember}\\[4pt]
+{\color{slate}\large
+Every linear solution is a sum of two jobs: the part that survives with no forcing
+(the \textbf{complementary function}) and the part produced by the forcing
+(the \textbf{particular integral}).}
+\vspace{10pt}
+
+\begin{tcolorbox}[enhanced,colback=white,colframe=grid,boxrule=0.6pt,arc=2mm,left=4mm,right=4mm,top=3mm,bottom=3mm]
+\begin{tabular}{@{}p{0.31\textwidth}p{0.61\textwidth}@{}}
+\textbf{\color{navy}Homogeneous} & $\Lop u=0$: solve the auxiliary equation for the complementary function.\\[3pt]
+\textbf{\color{teal}Non-homogeneous} & $\Lop u=f(x,y)$: find a particular integral, then add the complementary function.\\[3pt]
+\textbf{\color{amber}Unique answer} & Use the boundary or initial conditions to fix the arbitrary functions.
+\end{tabular}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{minipage}{0.62\textwidth}
+{\small\color{slate}
+Prepared for Year 2 Computer Engineering, University of Rwanda.\\
+Based on the course slides \emph{Resolution of Second Order PDEs}, the course text
+\emph{Mathematics for Engineers III} (Unit II), and standard engineering-mathematics references.}
+\end{minipage}
+\hfill
+\begin{minipage}{0.30\textwidth}
+\raggedleft
+{\small\color{slate} December 2026}
+\end{minipage}
+\end{minipage}
+\end{titlepage}
+
+% ---------------------------------------------------------------------------
+% Contents
+% ---------------------------------------------------------------------------
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+
+% ---------------------------------------------------------------------------
+\pagenumbering{arabic}
+\section{The big picture: what kind of problem is this?}
+
+A \textbf{second-order linear partial differential equation} in two independent
+variables $x,y$ has the form
+\begin{equation}\label{eq:general}
+  A\,u_{xx}+2B\,u_{xy}+C\,u_{yy}+D\,u_x+E\,u_y+F\,u=f(x,y),
+\end{equation}
+where $A,B,C,D,E,F$ are constants in this summary, $f$ is a given function, and
+\[
+  u_x=\pd{u}{x},\qquad u_{xx}=\pdd{u}{x},\qquad u_{xy}=\pdxy{u}{x}{y}.
+\]
+The left-hand side is a linear differential operator; write it as $\Lop u$.
+
+\begin{keybox}
+\textbf{Homogeneous} means the right-hand side is zero: $\Lop u=0$.\\
+\textbf{Non-homogeneous} means the right-hand side is not zero: $\Lop u=f(x,y)$.
+\end{keybox}
+
+\begin{warnbox}[Two meanings of ``homogeneous'']
+The word is used in two different ways in this course.
+\begin{itemize}
+  \item \textbf{RHS homogeneous:} $f\equiv 0$ in \eqref{eq:general}. This is the meaning used for
+        ``homogeneous versus non-homogeneous''.
+  \item \textbf{Operator homogeneous in $D_x,D_y$:} every term of $\Lop$ has the same total
+        degree in $D_x,D_y$, as in $D_x^2+k_1D_xD_y+k_2D_y^2$. The auxiliary-equation recipe
+        in Section~\ref{sec:hom} needs this property.
+\end{itemize}
+If the left-hand side contains a first-order term such as $u_y$ (for example
+$3u_{xx}+4u_{xy}-u_y$), the auxiliary equation in $m$ is \emph{not} valid. Only the
+particular-integral rules of Section~\ref{sec:nonhom} apply directly.
+\end{warnbox}
+
+\subsection{The solution is always CF + PI}
+
+The fundamental theorem for linear equations is short:
+\[
+  \Lop u_c=0,\qquad \Lop u_p=f
+  \quad\Longrightarrow\quad
+  \Lop(u_c+u_p)=f.
+\]
+Conversely, if $u$ is any solution of $\Lop u=f$ and $u_c$ is the general solution
+of $\Lop u=0$, then $u-u_c$ solves the homogeneous equation, so $u=u_c+u_p$ for some
+particular solution $u_p$. Thus:
+\begin{equation}
+  \boxed{\;u=\underbrace{u_c}_{\text{complementary function}}+\underbrace{u_p}_{\text{particular integral}}\;}
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  box/.style={draw=navy!40,fill=white,rounded corners=1.6mm,align=center,
+              inner sep=2.4mm,minimum height=10mm,text width=4.1cm},
+  main/.style={draw=navy!55,fill=navy!6,rounded corners=1.6mm,align=center,
+               inner sep=2.4mm,minimum height=10mm,text width=7.4cm},
+  arrow/.style={-{Stealth[length=2.2mm]},draw=slate!75,line width=0.7pt}
+]
+  \node[main] (pde) at (0,0) {$\Lop u=f(x,y)$};
+  \node[box] (cf) at (-3.05,-1.85) {\textbf{Step 1: complementary function}\\ solve $\Lop u=0$\\[2pt]
+    $u_c$ contains two arbitrary functions};
+  \node[box] (pi) at (3.05,-1.85) {\textbf{Step 2: particular integral}\\ find \emph{any} one $u_p$\\[2pt]
+    with $\Lop u_p=f$ (no arbitrary functions)};
+  \node[main,fill=teal!7,draw=teal!60] (sum) at (0,-3.65) {$u=u_c+u_p$ \quad (general solution)};
+  \node[box,text width=7.4cm] (bc) at (0,-5.15) {\textbf{Step 3: apply conditions}\\ boundary or initial data fix the arbitrary functions};
+  \draw[arrow] (pde.south) -- ++(0,-0.35) -| (cf.north);
+  \draw[arrow] (pde.south) -- ++(0,-0.35) -| (pi.north);
+  \draw[arrow] (cf.south) -- ++(0,-0.35) -| (sum.north);
+  \draw[arrow] (pi.south) -- ++(0,-0.35) -| (sum.north);
+  \draw[arrow] (sum.south) -- (bc.north);
+\end{tikzpicture}
+\caption{The architecture of every solution in this chapter. The two jobs can be done in
+either order; the complementary function is the general solution of the homogeneous
+equation, and the particular integral is one solution of the forced equation.}
+\label{fig:structure}
+\end{figure}
+
+\subsection{The three classical examples}
+
+Most engineering applications are special cases of \eqref{eq:general}:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Equation} & \textbf{Name} & \textbf{Type}\\
+\midrule
+$u_{tt}-c^2u_{xx}=0$ & wave equation & hyperbolic\\
+$u_t-ku_{xx}=0$ & heat (diffusion) equation & parabolic\\
+$u_{xx}+u_{yy}=0$ & Laplace equation & elliptic\\
+\bottomrule
+\end{tabular}
+\end{center}
+The wave equation is the model for a vibrating string, the heat equation for
+temperature diffusion, and Laplace's equation for steady-state potentials. The
+classification in Section~\ref{sec:class} explains why the same operator method
+produces travelling waves for the first, decaying modes for the second, and harmonic
+functions for the third.
+
+% ---------------------------------------------------------------------------
+\section{Homogeneous equations: the complementary function}\label{sec:hom}
+
+\subsection{Operators and the auxiliary equation}
+
+Define the derivative operators
+\[
+  \Dx=\pd{}{x},\qquad \Dy=\pd{}{y},\qquad
+  \Dx^2=\pdd{}{x},\qquad \Dx\Dy=\pdxy{}{x}{y},\qquad \Dy^2=\pdd{}{y}.
+\]
+For the homogeneous equation with only second-order terms,
+\begin{equation}\label{eq:hom}
+  \left(\Dx^2+k_1\Dx\Dy+k_2\Dy^2\right)u=0,
+  \qquad\text{or}\qquad F(\Dx,\Dy)u=0,
+\end{equation}
+try an exponential
+\[
+  u=\e^{\lambda x+\mu y}.
+\]
+Because $\Dx u=\lambda u$ and $\Dy u=\mu u$,
+\[
+  F(\Dx,\Dy)\e^{\lambda x+\mu y}
+  =\left(\lambda^2+k_1\lambda\mu+k_2\mu^2\right)\e^{\lambda x+\mu y}=0.
+\]
+The exponential is never zero, so
+\[
+  \lambda^2+k_1\lambda\mu+k_2\mu^2=0.
+\]
+Since the left-hand side is homogeneous of degree two, divide by $\mu^2$ and put
+$m=\lambda/\mu$:
+\begin{equation}\label{eq:aux}
+  \boxed{\;m^2+k_1m+k_2=0\;}
+\end{equation}
+This is the \textbf{auxiliary equation} (also called the characteristic equation).
+Equivalently, replace $\Dx$ by $m$ and $\Dy$ by $1$, or set $\Dx=m\Dy$.
+
+If $m_1,m_2$ are the roots, the operator factorises:
+\[
+  \Dx^2+k_1\Dx\Dy+k_2\Dy^2
+  =(\Dx-m_1\Dy)(\Dx-m_2\Dy).
+\]
+Constant-coefficient operators commute, so the order of the factors does not matter.
+
+\begin{methodbox}[Why the answer contains $\phi(y+mx)$]
+Suppose $(\Dx-m\Dy)u=0$, that is,
+\[
+  u_x-mu_y=0.
+\]
+Along a curve $y=y(x)$ with slope $\dfrac{dy}{dx}=-m$, the chain rule gives
+\[
+  \frac{d}{dx}u(x,y(x))
+  =u_x+u_y\frac{dy}{dx}
+  =u_x-mu_y=0.
+\]
+So $u$ is constant along every line $y+mx=\text{constant}$. Therefore
+\[
+  u=\phi(y+mx)
+\]
+for an arbitrary function $\phi$. This is exactly the same calculation as
+Lagrange's method for a first-order PDE, using the auxiliary system
+\[
+  \frac{dx}{1}=\frac{dy}{-m}=\frac{du}{0},
+\]
+which gives $y+mx=c$ and $u=\phi(c)$.
+\end{methodbox}
+
+\subsection{The three root cases}
+
+The auxiliary equation is a quadratic. Its discriminant decides the form of the
+complementary function.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.9cm}p{4.3cm}p{7.5cm}@{}}
+\toprule
+\textbf{Roots} & \textbf{Factorisation} & \textbf{Complementary function}\\
+\midrule
+real and distinct\newline $m_1\ne m_2$
+& $(\Dx-m_1\Dy)(\Dx-m_2\Dy)$
+& $u_c=\phi(y+m_1x)+\psi(y+m_2x)$\\[7pt]
+real and repeated\newline $m_1=m_2=m$
+& $(\Dx-m\Dy)^2$
+& $u_c=\phi(y+mx)+x\,\psi(y+mx)$\\[7pt]
+complex conjugate\newline $m=\alpha\pm \ii\beta$
+& $(\Dx-(\alpha+\ii\beta)\Dy)(\Dx-(\alpha-\ii\beta)\Dy)$
+& $u_c=\phi\bigl(y+(\alpha+\ii\beta)x\bigr)
+      +\psi\bigl(y+(\alpha-\ii\beta)x\bigr)$\\[7pt]
+multiplicity $r$\newline (higher order)
+& $(\Dx-m\Dy)^r$
+& $u_c=\displaystyle\sum_{k=0}^{r-1}x^k\phi_k(y+mx)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keybox}[The repeated-root rule]
+For a repeated root, multiply the second arbitrary function by $x$:
+\[
+  (\Dx-m\Dy)^2u=0
+  \quad\Longrightarrow\quad
+  u=\phi(y+mx)+x\,\psi(y+mx).
+\]
+For multiplicity $r$, use $1,x,x^2,\dots,x^{r-1}$. This is the PDE analogue of the
+ODE rule $(\lambda-\lambda_0)^2=0\Rightarrow (A+Bx)\e^{\lambda_0x}$.
+\end{keybox}
+
+\begin{warnbox}[Complex roots: do not copy the ODE formula]
+The general solution for $m=\alpha\pm\ii\beta$ is
+\[
+  u=\phi\bigl(y+(\alpha+\ii\beta)x\bigr)
+   +\psi\bigl(y+(\alpha-\ii\beta)x\bigr).
+\]
+It is \emph{not} generally true that
+$u=\e^{\alpha x}\bigl[f(y+\alpha x)\cos\beta x+g(y+\alpha x)\sin\beta x\bigr]$
+with two arbitrary functions $f,g$. That expression is the ODE pattern, where the
+``constants'' are constants; in a PDE the analogues are arbitrary functions, and the
+combination above is more restrictive. If a real-valued solution is needed, take the
+real (or imaginary) part of a complex solution, as in the Laplace-equation example
+below.
+\end{warnbox}
+
+\subsection{Worked examples}
+
+\begin{examplebox}[Example 2.1: distinct real roots]
+Solve
+\[
+  \pdd{u}{x}-\pdd{u}{y}=0.
+\]
+\textbf{Step 1.} In operator form,
+\[
+  (\Dx^2-\Dy^2)u=(\Dx-\Dy)(\Dx+\Dy)u=0.
+\]
+\textbf{Step 2.} Auxiliary equation:
+\[
+  m^2-1=0\quad\Longrightarrow\quad m=1,\;-1.
+\]
+\textbf{Step 3.} Two distinct real roots give
+\[
+  \boxed{\;u=\phi(y+x)+\psi(y-x)\;}
+\]
+Since $y+x=x+y$, this is usually written
+\[
+  u=\phi(x+y)+\psi(x-y).
+\]
+\textbf{Check.} $u_{xx}=\phi''+\psi''$ and $u_{yy}=\phi''+\psi''$, so $u_{xx}-u_{yy}=0$.
+\end{examplebox}
+
+\begin{examplebox}[Example 2.2: repeated root]
+Solve
+\[
+  (\Dx^2-4\Dx\Dy+4\Dy^2)z=0.
+\]
+\textbf{Step 1.} Auxiliary equation:
+\[
+  m^2-4m+4=0\quad\Longrightarrow\quad (m-2)^2=0
+  \quad\Longrightarrow\quad m=2,\,2.
+\]
+\textbf{Step 2.} The root $m=2$ is repeated, so the second solution gets an $x$ factor:
+\[
+  \boxed{\;z=\phi(y+2x)+x\,\psi(y+2x)\;}
+\]
+\textbf{Why the $x$?} Write $(\Dx-2\Dy)^2z=0$ and put
+$w=(\Dx-2\Dy)z$. Then $(\Dx-2\Dy)w=0$, so $w=\phi(y+2x)$. Now solve
+$(\Dx-2\Dy)z=\phi(y+2x)$; the arbitrary function $\phi$ acts like a forcing term and
+produces the $x\phi$ term.
+\end{examplebox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/repeated_root.pdf}
+\caption{Left: two distinct roots produce two independent ridge families. Right: a
+repeated root produces a second solution multiplied by $x$, so the ridge grows
+linearly along $x$. This is the PDE version of the ODE rule for a double root.
+(These are plots of representative solutions; the arbitrary functions are chosen as
+localised bumps for visibility.)}
+\label{fig:repeated}
+\end{figure}
+
+\begin{examplebox}[Example 2.3: distinct roots with a negative root]
+Solve
+\[
+  \pdd{z}{x}+\pdxy{z}{x}{y}-2\pdd{z}{y}=0.
+\]
+In operator form,
+\[
+  (\Dx^2+\Dx\Dy-2\Dy^2)z=0.
+\]
+Auxiliary equation:
+\[
+  m^2+m-2=0\quad\Longrightarrow\quad (m-1)(m+2)=0
+  \quad\Longrightarrow\quad m=1,\,-2.
+\]
+Hence
+\[
+  \boxed{\;z=\Phi(y+x)+\Psi(y-2x)\;}
+\]
+\end{examplebox}
+
+\begin{examplebox}[Example 2.4: third order with three distinct roots]
+Solve
+\[
+  (\Dx^3-3\Dx^2\Dy+2\Dx\Dy^2)z=0.
+\]
+Auxiliary equation:
+\[
+  m^3-3m^2+2m=m(m-1)(m-2)=0
+  \quad\Longrightarrow\quad m=0,\,1,\,2.
+\]
+Three distinct roots give three arbitrary functions:
+\[
+  \boxed{\;z=\phi(y)+\psi(y+x)+\chi(y+2x)\;}
+\]
+\end{examplebox}
+
+\begin{examplebox}[Example 2.5: complex roots and Laplace's equation]
+Solve
+\[
+  \pdd{u}{x}+\pdd{u}{y}=0.
+\]
+Auxiliary equation:
+\[
+  m^2+1=0\quad\Longrightarrow\quad m=\pm\ii.
+\]
+Thus
+\[
+  u=\phi(y+\ii x)+\psi(y-\ii x).
+\]
+A real example is obtained by taking the real part of $\e^{y+\ii x}$:
+\[
+  u=\e^{y}\cos x.
+\]
+\textbf{Check.} $u_{xx}=-\e^y\cos x$ and $u_{yy}=\e^y\cos x$, so $u_{xx}+u_{yy}=0$.
+This is the typical behaviour of Laplace's equation: solutions are harmonic
+functions, not arbitrary travelling waves.
+\end{examplebox}
+
+\begin{warnbox}[Three mistakes to avoid in the homogeneous part]
+\begin{enumerate}
+  \item \textbf{Sign of the argument.} The solution of $(\Dx-m\Dy)u=0$ is
+        $\phi(y+mx)$, not $\phi(y-mx)$. The characteristic line has slope $-m$.
+  \item \textbf{Missing $x$ for a repeated root.} Writing only
+        $\phi(y+mx)+\psi(y+mx)$ collapses to one arbitrary function and is not the
+        general solution.
+  \item \textbf{Using the auxiliary equation when the LHS is not $D$-homogeneous.}
+        For $3u_{xx}+4u_{xy}-u_y=0$, there is no quadratic auxiliary equation in $m$;
+        the first-order $u_y$ term breaks the argument. Check the form before you
+        factorise.
+\end{enumerate}
+\end{warnbox}
+
+% ---------------------------------------------------------------------------
+\section{Non-homogeneous equations: the particular integral}\label{sec:nonhom}
+
+\subsection{The inverse operator}
+
+For a constant-coefficient operator $F(\Dx,\Dy)$, the inverse operator is written
+\[
+  \frac{1}{F(\Dx,\Dy)}.
+\]
+It means ``find a function whose image under $F$ is the given function'':
+\[
+  F(\Dx,\Dy)\left(\frac{1}{F(\Dx,\Dy)}\phi(x,y)\right)=\phi(x,y).
+\]
+The result is not unique: you may add any solution of the homogeneous equation.
+For a particular integral we choose the simplest one.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/cf_plus_pi.pdf}
+\caption{The two jobs in one picture, for the equation $u_{xx}-u_{yy}=0.15\e^x$.
+Left: the complementary function $u_c=\sin x\cos y$ solves the homogeneous equation.
+Middle: the particular integral $u_p=0.15\e^x$ solves the forced equation.
+Right: their sum solves the forced equation.}
+\label{fig:cfpi}
+\end{figure}
+
+\begin{keybox}[The four rules that do most of the work]
+\begin{enumerate}
+  \item \textbf{Exponential:} if $F(a,b)\ne0$,
+        \[
+          \frac{1}{F(\Dx,\Dy)}\e^{ax+by}
+          =\frac{\e^{ax+by}}{F(a,b)}.
+        \]
+  \item \textbf{Exponential shift:}
+        \[
+          \frac{1}{F(\Dx,\Dy)}\left[\e^{ax+by}\phi(x,y)\right]
+          =\e^{ax+by}\frac{1}{F(\Dx+a,\Dy+b)}\phi(x,y).
+        \]
+  \item \textbf{Sine and cosine:} for an operator containing only second-order
+        terms, replace $\Dx^2\to-a^2$, $\Dx\Dy\to-ab$, $\Dy^2\to-b^2$:
+        \[
+          \frac{1}{F(\Dx^2,\Dx\Dy,\Dy^2)}
+          \begin{Bmatrix}\cos(ax+by)\\[1pt]\sin(ax+by)\end{Bmatrix}
+          =\frac{1}{F(-a^2,-ab,-b^2)}
+          \begin{Bmatrix}\cos(ax+by)\\[1pt]\sin(ax+by)\end{Bmatrix}.
+        \]
+  \item \textbf{General function:} resolve into partial fractions in $\Dx$ and use
+        \[
+          \frac{1}{\Dx-m\Dy}\phi(x,y)=\int \phi(x,c-mx)\dd x,
+          \qquad c=y+mx.
+        \]
+\end{enumerate}
+\end{keybox}
+
+\subsection{The full set of inverse-operator rules}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{9.7cm}@{}}
+\toprule
+\textbf{Rule} & \textbf{Statement}\\
+\midrule
+Definition & $F\left(\dfrac{1}{F}\phi\right)=\phi$\\[6pt]
+Factorisation & $\dfrac{1}{F_1F_2}\phi
+  =\dfrac{1}{F_1}\left(\dfrac{1}{F_2}\phi\right)
+  =\dfrac{1}{F_2}\left(\dfrac{1}{F_1}\phi\right)$\\[9pt]
+Linearity & $\dfrac{1}{F}(\alpha\phi_1+\beta\phi_2)
+  =\alpha\dfrac{1}{F}\phi_1+\beta\dfrac{1}{F}\phi_2$\\[9pt]
+Exponential & $\dfrac{1}{F}\e^{ax+by}=\dfrac{\e^{ax+by}}{F(a,b)}$,
+  \quad $F(a,b)\ne0$\\[9pt]
+Shift & $\dfrac{1}{F}\left[\e^{ax+by}\phi\right]
+  =\e^{ax+by}\dfrac{1}{F(\Dx+a,\Dy+b)}\phi$\\[9pt]
+Sine/cosine & $\dfrac{1}{F(\Dx^2,\Dx\Dy,\Dy^2)}
+  \begin{Bmatrix}\cos\\\sin\end{Bmatrix}(ax+by)
+  =\dfrac{1}{F(-a^2,-ab,-b^2)}
+  \begin{Bmatrix}\cos\\\sin\end{Bmatrix}(ax+by)$\\[9pt]
+General $\phi$ & partial fractions in $\Dx$;
+  $\dfrac{1}{\Dx-m\Dy}\phi=\displaystyle\int\phi(x,c-mx)\dd x$,
+  $c=y+mx$\\[9pt]
+Polynomial & undetermined coefficients, or expand $\dfrac{1}{F}$ in powers of
+  $\Dx,\Dy$ and operate term by term\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{warnbox}[A crucial restriction on the sine/cosine rule]
+The replacements $\Dx^2\to-a^2$, $\Dx\Dy\to-ab$, $\Dy^2\to-b^2$ apply only when
+\emph{no first-order derivative remains} after the substitution. If the operator still
+contains $\Dx$ or $\Dy$, do not replace it by a number. Either use the exponential
+shift first, or use the partial-fraction/integration rule. Example~\ref{ex:trap}
+shows the trap in detail.
+\end{warnbox}
+
+\subsection{Worked particular integrals}
+
+\begin{examplebox}[Example 3.1: exponential RHS]
+Find a particular integral of
+\[
+  3\pdd{u}{x}+4\pdxy{u}{x}{y}-\pd{u}{y}=\e^{x-3y}.
+\]
+In operator form,
+\[
+  (3\Dx^2+4\Dx\Dy-\Dy)u=\e^{x-3y}.
+\]
+Here $a=1$, $b=-3$, and
+\[
+  F(1,-3)=3(1)^2+4(1)(-3)-(-3)=3-12+3=-6\ne0.
+\]
+Therefore
+\[
+  \boxed{\;u_p=\frac{\e^{x-3y}}{-6}=-\frac16\e^{x-3y}\;}
+\]
+This example asks only for a particular integral. Because the left-hand side contains
+the first-order term $-\Dy$, the complementary function is not obtained from a
+quadratic auxiliary equation.
+\end{examplebox}
+
+\begin{examplebox}[Example 3.2: wave equation with an exponential-times-sine forcing]
+Solve
+\[
+  \pdd{u}{t}-c^2\pdd{u}{x}=\e^{-x}\sin t.
+\]
+\textbf{Complementary function.} The homogeneous equation
+$(D_t^2-c^2D_x^2)u=0$ has $m=\pm c$ (in variables $t,x$), so
+\[
+  u_c=\phi(x-ct)+\psi(x+ct).
+\]
+\textbf{Particular integral.} Write the RHS as $\e^{-x}\sin t$, so $a=-1$ in the
+$x$-variable and the remaining function is $\sin t$. By the shift rule,
+\[
+  u_p=\e^{-x}\frac{1}{D_t^2-c^2(D_x-1)^2}\sin t.
+\]
+On $\sin t$, $D_t^2\to-1$ and $D_x\to0$, so $(D_x-1)^2\to1$ and the denominator
+becomes $-1-c^2$:
+\[
+  u_p=\e^{-x}\frac{\sin t}{-1-c^2}
+  =-\frac{\e^{-x}\sin t}{c^2+1}.
+\]
+\textbf{General solution.}
+\[
+  \boxed{\;u(x,t)=\phi(x-ct)+\psi(x+ct)-\frac{\e^{-x}\sin t}{c^2+1}\;}
+\]
+The homogeneous part is d'Alembert's solution of the wave equation.
+\end{examplebox}
+
+\begin{examplebox}[Example 3.3: a shift followed by a first-order operator]\label{ex:trap}
+Find a particular integral of
+\[
+  3\pdd{u}{x}-\pd{u}{y}=\e^{x}\sin(x+y).
+\]
+\textbf{Step 1: shift out the exponential.} With $a=1$,
+\[
+  u_p=\e^{x}\frac{1}{3(\Dx+1)^2-\Dy}\sin(x+y).
+\]
+Expand the denominator:
+\[
+  3(\Dx+1)^2-\Dy=3\Dx^2+6\Dx+3-\Dy.
+\]
+On $\sin(x+y)$, the second derivative gives $\Dx^2\to-1$, so $3\Dx^2+3\to0$.
+The first-order terms remain:
+\[
+  u_p=\e^{x}\frac{1}{6\Dx-\Dy}\sin(x+y).
+\]
+\textbf{Step 2: integrate along a characteristic.} Write
+$6\Dx-\Dy=6\left(\Dx-\frac16\Dy\right)$. Using the general rule with
+$m=\frac16$,
+\[
+  \frac{1}{\Dx-\frac16\Dy}\sin(x+y)
+  =\int \sin\left(x+c-\frac{x}{6}\right)\dd x,
+  \qquad c=y+\frac{x}{6}.
+\]
+The integral is
+\[
+  \int \sin\left(\frac{5x}{6}+c\right)\dd x
+  =-\frac65\cos\left(\frac{5x}{6}+c\right)
+  =-\frac65\cos(x+y).
+\]
+Multiplying by the factor $\frac16$ from $6\Dx-\Dy$,
+\[
+  u_p=\e^{x}\cdot\frac16\cdot\left(-\frac65\right)\cos(x+y)
+  =-\frac15\e^{x}\cos(x+y).
+\]
+\[
+  \boxed{\;u_p=-\frac15\e^{x}\cos(x+y)\;}
+\]
+\textbf{Check.}
+$3u_{xx}-u_y=\e^x\sin(x+y)$, as required.
+\end{examplebox}
+
+\begin{warnbox}[Why you cannot replace $\Dy$ by $1$ here]
+A tempting but wrong step is to put $\Dx^2\to-1$ \emph{and} $\Dy\to1$ at the same
+time. That would turn $3\Dx^2+6\Dx+3-\Dy$ into $6\Dx-1$, which is not the correct
+operator on $\sin(x+y)$: the derivative $\Dy$ still acts and produces a cosine.
+Only \emph{second} derivatives may be replaced by constants in the sine/cosine rule;
+first derivatives must be handled by the shift, partial fractions, or integration.
+\end{warnbox}
+
+\begin{examplebox}[Example 3.4: third-order equation, CF + PI]
+Solve
+\[
+  \frac{\partial^3 z}{\partial x^3}
+  -3\frac{\partial^3 z}{\partial x^2\,\partial y}
+  +4\frac{\partial^3 z}{\partial y^3}
+  =\e^{x+2y}.
+\]
+\textbf{Complementary function.} Auxiliary equation:
+\[
+  m^3-3m^2+4=(m+1)(m-2)^2=0
+  \quad\Longrightarrow\quad m=-1,\,2,\,2.
+\]
+Hence
+\[
+  z_c=\Phi(y-x)+\Psi(y+2x)+x\,\Omega(y+2x).
+\]
+\textbf{Particular integral.} $F(1,2)=1-6+32=27\ne0$, so
+\[
+  z_p=\frac{\e^{x+2y}}{27}.
+\]
+\textbf{General solution.}
+\[
+  \boxed{\;z=\Phi(y-x)+\Psi(y+2x)+x\,\Omega(y+2x)+\frac{1}{27}\e^{x+2y}\;}
+\]
+\end{examplebox}
+
+\subsection{Resonance: when the denominator vanishes}
+
+If $F(a,b)=0$, the exponential $\e^{ax+by}$ is itself a solution of the homogeneous
+equation, and dividing by $F(a,b)$ is impossible. The forcing is in \textbf{resonance}
+with the operator. The cure is to multiply by $x$ (or by $x^2$ for a double
+resonance).
+
+\begin{keybox}[Resonance formulas for an exponential RHS]
+Suppose $F(a,b)=0$.
+\begin{itemize}
+  \item If $F_{\Dx}(a,b)\ne0$ (or $F_{\Dy}(a,b)\ne0$), then
+        \[
+          u_p=\frac{x\,\e^{ax+by}}{F_{\Dx}(a,b)}.
+        \]
+  \item If $F_{\Dx}(a,b)=0$ as well, use
+        \[
+          u_p=\frac{x^2\,\e^{ax+by}}{F_{\Dx\Dx}(a,b)}
+        \]
+        provided $F_{\Dx\Dx}(a,b)\ne0$.
+  \item More generally, if the first $r-1$ derivatives vanish and the $r$-th does not,
+        \[
+          u_p=\frac{x^r\,\e^{ax+by}}{F_{\Dx}^{(r)}(a,b)}.
+        \]
+\end{itemize}
+The derivative is taken with respect to $\Dx$, holding $\Dy$ fixed. Any partial
+derivative direction that is non-zero at $(a,b)$ may be used in the first case.
+\end{keybox}
+
+\begin{examplebox}[Example 3.5: single resonance]
+Solve
+\[
+  (\Dx^2-\Dy^2)z=\e^{x+y}.
+\]
+Here $F(1,1)=1-1=0$, so the RHS is a homogeneous solution. Differentiate:
+\[
+  F_{\Dx}=2\Dx,\qquad F_{\Dx}(1,1)=2\ne0.
+\]
+Thus
+\[
+  z_p=\frac{x\,\e^{x+y}}{2}.
+\]
+The complementary function is $\phi(y+x)+\psi(y-x)$, so
+\[
+  \boxed{\;z=\phi(y+x)+\psi(y-x)+\frac{x}{2}\e^{x+y}\;}
+\]
+\end{examplebox}
+
+\begin{examplebox}[Example 3.6: double resonance]
+Solve
+\[
+  (\Dx^2-4\Dx\Dy+4\Dy^2)z=\e^{2x+y}.
+\]
+The operator is $(\Dx-2\Dy)^2$. At $a=2$, $b=1$,
+\[
+  F(2,1)=4-8+4=0,\qquad F_{\Dx}(2,1)=2(2)-4(1)=0.
+\]
+But $F_{\Dx\Dx}=2\ne0$, so
+\[
+  z_p=\frac{x^2\,\e^{2x+y}}{2}.
+\]
+With the repeated-root complementary function,
+\[
+  \boxed{\;z=\phi(y+2x)+x\,\psi(y+2x)+\frac{x^2}{2}\e^{2x+y}\;}
+\]
+\textbf{Check.} Applying $(\Dx-2\Dy)^2$ to $\frac{x^2}{2}\e^{2x+y}$ gives
+$\e^{2x+y}$.
+\end{examplebox}
+
+\begin{examplebox}[Example 3.7: polynomial + exponential + resonance (capstone)]
+Solve
+\[
+  3\pdd{u}{x}-2\pdxy{u}{x}{y}-5\pdd{u}{y}=3x+y+\e^{x-y}.
+\]
+\textbf{Complementary function.} Auxiliary equation:
+\[
+  3m^2-2m-5=0\quad\Longrightarrow\quad (3m-5)(m+1)=0
+  \quad\Longrightarrow\quad m=\frac53,\;-1.
+\]
+So
+\[
+  u_c=\phi(3y+5x)+\psi(y-x).
+\]
+(The arguments are multiplied by $3$ to avoid fractions; the arbitrary functions
+absorb the constants.)
+
+\textbf{Particular integral for $3x+y$.} Because the operator lowers the degree by
+two, try a cubic. Cross terms are unnecessary here:
+\[
+  u_{p1}=Ax^3+Dy^3.
+\]
+Then
+\[
+  (u_{p1})_{xx}=6Ax,\qquad (u_{p1})_{xy}=0,\qquad (u_{p1})_{yy}=6Dy.
+\]
+Substitute:
+\[
+  3(6Ax)-2(0)-5(6Dy)=18Ax-30Dy=3x+y.
+\]
+Hence
+\[
+  18A=3\Rightarrow A=\frac16,\qquad
+  -30D=1\Rightarrow D=-\frac1{30},
+\]
+so
+\[
+  u_{p1}=\frac{x^3}{6}-\frac{y^3}{30}.
+\]
+\textbf{Particular integral for $\e^{x-y}$.} Here $a=1$, $b=-1$:
+\[
+  F(1,-1)=3(1)^2-2(1)(-1)-5(1)^2=3+2-5=0.
+\]
+Resonance. Differentiate:
+\[
+  F_{\Dx}=6\Dx-2\Dy,\qquad F_{\Dx}(1,-1)=6+2=8.
+\]
+Thus
+\[
+  u_{p2}=\frac{x\,\e^{x-y}}{8}.
+\]
+\textbf{General solution.}
+\[
+  \boxed{\;u=\phi(3y+5x)+\psi(y-x)
+  +\frac{x^3}{6}-\frac{y^3}{30}+\frac{x}{8}\e^{x-y}\;}
+\]
+\textbf{Check.} The polynomial part gives $3x+y$; the exponential part gives
+$\e^{x-y}$; the complementary function gives zero.
+\end{examplebox}
+
+\begin{examplebox}[Example 3.8: trigonometric resonance (optional)]
+Solve
+\[
+  (\Dx^2-\Dy^2)z=\cos(x-y).
+\]
+Factorise: $(\Dx-\Dy)(\Dx+\Dy)z=\cos(x-y)$. The forcing is annihilated by the
+factor $\Dx+\Dy$, since
+\[
+  (\Dx+\Dy)\cos(x-y)=-\sin(x-y)+\sin(x-y)=0.
+\]
+This is trigonometric resonance, so the trial must carry an extra factor of $x$.
+Put $s=x-y$ and take
+\[
+  z_p=x\bigl(A\cos s+B\sin s\bigr).
+\]
+Only the derivatives that act on the outer factor $x$ survive; the terms in which
+both differentiations hit the trigonometric factor cancel:
+\[
+  (\Dx^2-\Dy^2)\bigl[x\,g(s)\bigr]=2g'(s).
+\]
+With $g(s)=A\cos s+B\sin s$,
+\[
+  2g'(s)=-2A\sin s+2B\cos s.
+\]
+Matching $\cos(x-y)$ gives $A=0$ and $2B=1$, so $B=\tfrac12$ and
+\[
+  \boxed{\;z_p=\frac{x}{2}\sin(x-y)\;}
+\]
+and the general solution is
+\[
+  z=\phi(y+x)+\psi(y-x)+\frac{x}{2}\sin(x-y).
+\]
+\end{examplebox}
+
+\begin{tipbox}[Trigonometric resonance: the safe recipe]
+For a resonant trigonometric RHS, do not force the partial-fraction integral.
+Instead:
+\begin{enumerate}
+  \item Try $u_p=x\bigl(A\cos(ax+by)+B\sin(ax+by)\bigr)$.
+  \item Substitute into the PDE and equate coefficients.
+  \item If the $x$ trial still fails (a double resonance), try
+        $x^2\bigl(A\cos+B\sin\bigr)$.
+\end{enumerate}
+This is the same ``multiply by $x$'' idea as for exponentials, and it avoids
+integration constants that depend on the characteristic variable.
+\end{tipbox}
+
+\subsection{Undetermined coefficients: a reliable alternative}
+
+When the inverse-operator algebra becomes messy, use the method of undetermined
+coefficients. Choose a trial solution with the same ``shape'' as the RHS, substitute,
+and solve for the constants.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.4cm}p{5.3cm}p{4.7cm}@{}}
+\toprule
+\textbf{RHS $f(x,y)$} & \textbf{Trial $u_p$} & \textbf{When to adjust}\\
+\midrule
+polynomial of degree $n$ & polynomial of degree $n+2$
+  & if the operator has first-order terms, degree $n+1$; if it has a zeroth-order
+    term, degree $n$\\[5pt]
+$\e^{ax+by}$ & $A\e^{ax+by}$
+  & if $F(a,b)=0$, multiply by $x$; if still zero, by $x^2$\\[5pt]
+$\cos(ax+by)$ or $\sin(ax+by)$ & $A\cos(ax+by)+B\sin(ax+by)$
+  & if the denominator vanishes, multiply by $x$\\[5pt]
+sum of the above & sum of the corresponding trials
+  & use superposition; never mix unrelated shapes\\[5pt]
+$\e^{ax+by}\phi(x,y)$ & $\e^{ax+by}v(x,y)$ with $v$ chosen for $\phi$
+  & use the shift rule first, then choose $v$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{methodbox}[How to choose a trial in practice]
+\begin{enumerate}
+  \item Differentiate the RHS mentally. If it is a polynomial, exponential, sine,
+        cosine, or a product of these, a trial of the same family will work.
+  \item Count the derivatives in $\Lop$. Each second derivative lowers a polynomial
+        degree by two, so start two degrees higher.
+  \item If the trial is annihilated by $\Lop$ (the homogeneous solution), multiply by
+        $x$ and try again.
+  \item Substitute, collect like terms, and equate coefficients. The result should
+        contain no arbitrary constants or functions.
+\end{enumerate}
+\end{methodbox}
+
+% ---------------------------------------------------------------------------
+\section{Classification and characteristics}\label{sec:class}
+
+\subsection{The discriminant}
+
+For the general second-order linear equation
+\[
+  A\,u_{xx}+2B\,u_{xy}+C\,u_{yy}+D\,u_x+E\,u_y+F\,u=f,
+\]
+only the \textbf{principal part} $A u_{xx}+2B u_{xy}+C u_{yy}$ decides the type.
+Define the discriminant
+\[
+  \Delta=B^2-AC.
+\]
+Then:
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.4cm}p{3.3cm}p{4.4cm}p{4.2cm}@{}}
+\toprule
+\textbf{Type} & \textbf{Discriminant} & \textbf{Characteristics} & \textbf{Model equation}\\
+\midrule
+hyperbolic & $\Delta>0$ & two distinct real families & $u_{tt}-c^2u_{xx}=0$\\
+parabolic & $\Delta=0$ & one real family & $u_t-ku_{xx}=0$\\
+elliptic & $\Delta<0$ & no real families (complex) & $u_{xx}+u_{yy}=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keybox}[The classification is the same algebra as the auxiliary equation]
+The characteristic equation is
+\[
+  A\left(\frac{dy}{dx}\right)^2-2B\frac{dy}{dx}+C=0.
+\]
+Its roots are
+\[
+  \frac{dy}{dx}=\frac{B\pm\sqrt{B^2-AC}}{A}.
+\]
+The auxiliary-equation roots in our operator method are
+\[
+  m=\frac{-B\pm\sqrt{B^2-AC}}{A},
+\]
+and the characteristic slopes are $-m$. Therefore:
+\begin{itemize}
+  \item $\Delta>0$: two real roots $m_1,m_2$ $\longleftrightarrow$ two real
+        characteristic families $y+m_1x=c_1$, $y+m_2x=c_2$;
+  \item $\Delta=0$: one repeated root $m$ $\longleftrightarrow$ one characteristic
+        family, with the $x$-factor in the solution;
+  \item $\Delta<0$: complex roots $\alpha\pm\ii\beta$ $\longleftrightarrow$ no real
+        characteristics, oscillatory/harmonic behaviour.
+\end{itemize}
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/characteristics.pdf}
+\caption{The three classification cases. Hyperbolic equations have two real
+characteristic families, parabolic equations have one, and elliptic equations have
+none (the dashed curves are level curves, not real characteristics). The auxiliary
+equation has two real, one repeated, or two complex roots in the same three cases.}
+\label{fig:characteristics}
+\end{figure}
+
+\subsection{Examples of classification}
+
+\begin{examplebox}[Example 4.1: wave, heat and Laplace]
+\begin{itemize}
+  \item $u_{tt}-c^2u_{xx}=0$: $A=1$, $B=0$, $C=-c^2$, so
+        $\Delta=0-(1)(-c^2)=c^2>0$: hyperbolic.
+  \item $u_t-ku_{xx}=0$: with variables $(x,t)$, $A=-k$, $B=0$, $C=0$, so
+        $\Delta=0$: parabolic.
+  \item $u_{xx}+u_{yy}=0$: $A=1$, $B=0$, $C=1$, so $\Delta=-1<0$: elliptic.
+\end{itemize}
+\end{examplebox}
+
+\begin{examplebox}[Example 4.2: a variable-coefficient equation that changes type]
+For
+\[
+  u_{xx}+x\,u_{yy}=0,
+\]
+we have $A=1$, $B=0$, $C=x$, so
+\[
+  \Delta=-x.
+\]
+Thus the equation is elliptic for $x>0$, parabolic at $x=0$, and hyperbolic for
+$x<0$. The type can change across a curve; this is why variable-coefficient PDEs are
+more delicate than the constant-coefficient ones in this summary.
+\end{examplebox}
+
+\begin{examplebox}[Example 4.3: another variable-coefficient case]
+For
+\[
+  u_{xx}+2x\,u_{xy}+(1-y^2)u_{yy}=0,
+\]
+$A=1$, $B=x$, $C=1-y^2$, so
+\[
+  \Delta=x^2-(1-y^2)=x^2+y^2-1.
+\]
+The equation is hyperbolic outside the unit circle $x^2+y^2>1$, parabolic on the
+circle, and elliptic inside it.
+\end{examplebox}
+
+\subsection{Why the classification matters}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.5cm}p{5.2cm}p{6.8cm}@{}}
+\toprule
+\textbf{Type} & \textbf{Data needed} & \textbf{What the solution looks like}\\
+\midrule
+hyperbolic & two initial conditions (displacement and velocity) & travelling waves;
+  d'Alembert form $\phi(x-ct)+\psi(x+ct)$\\[4pt]
+parabolic & one initial condition plus boundary conditions & decaying modes;
+  separation of variables, Fourier series\\[4pt]
+elliptic & boundary conditions on a closed curve & harmonic functions; no time
+  evolution, maximum principle\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------
+\section{From the general solution to a unique solution}
+
+\subsection{Using boundary and initial conditions}
+
+The complementary function contains two arbitrary functions, so two conditions are
+needed. Common possibilities are:
+\begin{itemize}
+  \item \textbf{Initial conditions:} $u(x,0)=f(x)$ and $u_t(x,0)=g(x)$ for a
+        time-dependent problem;
+  \item \textbf{Dirichlet conditions:} $u(0,t)=T_1$, $u(L,t)=T_2$;
+  \item \textbf{Neumann conditions:} $u_x(0,t)=0$, $u_x(L,t)=0$ (insulated ends);
+  \item a mixture of the above.
+\end{itemize}
+
+\begin{examplebox}[Example 5.1: fixing the two arbitrary functions]
+Solve
+\[
+  u_{xx}-u_{yy}=0,\qquad u(x,0)=\sin x,\qquad u_y(x,0)=0.
+\]
+From Example 2.1,
+\[
+  u(x,y)=\phi(x+y)+\psi(x-y).
+\]
+The first condition gives
+\[
+  \phi(x)+\psi(x)=\sin x. \tag{1}
+\]
+Differentiate the general solution with respect to $y$:
+\[
+  u_y(x,y)=\phi'(x+y)-\psi'(x-y).
+\]
+At $y=0$:
+\[
+  \phi'(x)-\psi'(x)=0. \tag{2}
+\]
+Integrating (2) gives $\phi(x)-\psi(x)=C$. Combining with (1),
+\[
+  \phi(x)=\frac{\sin x+C}{2},\qquad
+  \psi(x)=\frac{\sin x-C}{2}.
+\]
+Therefore
+\[
+  u(x,y)=\frac{\sin(x+y)+\sin(x-y)}{2}
+  =\sin x\cos y.
+\]
+\textbf{Check.} $u(x,0)=\sin x$, $u_y(x,0)=0$, and
+$u_{xx}-u_{yy}=-\sin x\cos y+\sin x\cos y=0$.
+\end{examplebox}
+
+\subsection{d'Alembert's formula for the wave equation}
+
+For the infinite string,
+\[
+  u_{tt}-c^2u_{xx}=0,\qquad u(x,0)=f(x),\qquad u_t(x,0)=g(x),
+\]
+the general solution is
+\[
+  u(x,t)=\phi(x-ct)+\psi(x+ct).
+\]
+The initial conditions give
+\[
+  \phi(x)+\psi(x)=f(x),\qquad
+  -c\phi'(x)+c\psi'(x)=g(x).
+\]
+Integrating the second equation and solving the pair yields d'Alembert's formula:
+\begin{equation}
+  \boxed{\;
+  u(x,t)=\frac12\bigl[f(x-ct)+f(x+ct)\bigr]
+  +\frac{1}{2c}\int_{x-ct}^{x+ct}g(s)\dd s\;}
+  \label{eq:dalembert}
+\end{equation}
+The first term splits the initial displacement into two half-height waves travelling
+in opposite directions; the integral term is the contribution of the initial
+velocity.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/dalembert.pdf}
+\caption{Left: d'Alembert's solution of the wave equation is the sum of a
+right-moving pulse $\phi(x-ct)$ and a left-moving pulse $\psi(x+ct)$. Right: in the
+$x$--$t$ plane the two families of characteristics are $x-ct=\text{constant}$ and
+$x+ct=\text{constant}$. A disturbance travels along characteristics.}
+\label{fig:dalembert}
+\end{figure}
+
+\subsection{When to use separation of variables instead}
+
+The operator method gives the general solution on an unrestricted domain. On a finite
+interval with boundary conditions, \textbf{separation of variables} is usually more
+efficient because the boundary conditions select a discrete set of modes.
+
+For the heat equation with zero-temperature ends,
+\[
+  u_t=ku_{xx},\qquad u(0,t)=u(L,t)=0,\qquad u(x,0)=f(x),
+\]
+separation of variables gives
+\[
+  u(x,t)=\sum_{n=1}^{\infty}b_n\sin\frac{n\pi x}{L}
+  \exp\left(-\frac{k n^2\pi^2 t}{L^2}\right),
+\]
+where the $b_n$ are the Fourier sine coefficients of $f$. For the wave equation with
+fixed ends,
+\[
+  u(x,t)=\sum_{n=1}^{\infty}
+  \left(a_n\cos\frac{n\pi ct}{L}+b_n\sin\frac{n\pi ct}{L}\right)
+  \sin\frac{n\pi x}{L}.
+\]
+These formulas are not derived here; they belong to the boundary-value part of
+Unit II. The important point is:
+\begin{center}
+\small
+\begin{tabular}{@{}p{6.5cm}p{7.2cm}@{}}
+\toprule
+\textbf{Use the operator method when\dots} & \textbf{Use separation of variables when\dots}\\
+\midrule
+the equation has constant coefficients and the domain is the whole plane, or no
+boundary conditions are given & the domain is a finite interval and boundary
+conditions are imposed at both ends\\[4pt]
+you need the general solution with arbitrary functions & you need the eigenvalues and
+Fourier coefficients selected by the boundary data\\[4pt]
+the RHS is a simple exponential, sine/cosine, or polynomial & the RHS is general, or
+the boundary data are non-homogeneous\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------
+\section{Worked problem set with answers}
+
+The following problems are taken from the course problem set and the lecture
+examples. Detailed solutions are given for the questions that fit the standard
+constant-coefficient method.
+
+\subsection{Quick answer table}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.52\textwidth}p{0.40\textwidth}@{}}
+\toprule
+\textbf{Problem} & \textbf{Answer}\\
+\midrule
+$4u_{xx}-16u_{xy}+15u_{yy}=0$ &
+$u=\phi(2y+3x)+\psi(2y+5x)$\\[4pt]
+$3u_{xx}-2u_{xy}-5u_{yy}=3x+y+\e^{x-y}$ &
+$u=\phi(3y+5x)+\psi(y-x)+\frac{x^3}{6}-\frac{y^3}{30}
+ +\frac{x}{8}\e^{x-y}$\\[4pt]
+$(\Dx^2-2\Dx\Dy+\Dy^2)z=\e^{x+2y}$ &
+$z=\phi(y+x)+x\psi(y+x)+\e^{x+2y}$\\[4pt]
+$(\Dx^2-4\Dx\Dy+4\Dy^2)z=\e^{2x+y}$ &
+$z=\phi(y+2x)+x\psi(y+2x)+\frac{x^2}{2}\e^{2x+y}$\\[4pt]
+$(\Dx^3-3\Dx^2\Dy+4\Dy^3)z=\e^{x+2y}$ &
+$z=\Phi(y-x)+\Psi(y+2x)+x\Omega(y+2x)+\frac{1}{27}\e^{x+2y}$\\[4pt]
+$3u_{xx}-u_y=\e^x\sin(x+y)$ &
+particular integral $u_p=-\frac15\e^x\cos(x+y)$\\[4pt]
+$(\Dx^2-\Dy^2)z=\cos(x-y)$ &
+$z=\phi(y+x)+\psi(y-x)+\frac{x}{2}\sin(x-y)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Detailed solutions}
+
+\begin{examplebox}[Problem 1]
+Solve
+\[
+  4u_{xx}-16u_{xy}+15u_{yy}=0.
+\]
+Auxiliary equation:
+\[
+  4m^2-16m+15=0
+  \quad\Longrightarrow\quad (2m-3)(2m-5)=0
+  \quad\Longrightarrow\quad m=\frac32,\;\frac52.
+\]
+Two distinct roots:
+\[
+  u=\phi\left(y+\frac32x\right)+\psi\left(y+\frac52x\right)
+  =\phi(2y+3x)+\psi(2y+5x).
+\]
+The second form multiplies the arguments by $2$; this is harmless because $\phi$ and
+$\psi$ are arbitrary.
+\end{examplebox}
+
+\begin{examplebox}[Problem 2: polynomial and resonant exponential]
+Solve
+\[
+  3u_{xx}-2u_{xy}-5u_{yy}=3x+y+\e^{x-y}.
+\]
+\textbf{CF.} $3m^2-2m-5=0$ gives $m=5/3,-1$, so
+\[
+  u_c=\phi(3y+5x)+\psi(y-x).
+\]
+\textbf{PI for $3x+y$.} Try $u_{p1}=Ax^3+Dy^3$. Then
+\[
+  3(6Ax)-2(0)-5(6Dy)=18Ax-30Dy=3x+y,
+\]
+so $A=1/6$, $D=-1/30$:
+\[
+  u_{p1}=\frac{x^3}{6}-\frac{y^3}{30}.
+\]
+\textbf{PI for $\e^{x-y}$.} $F(1,-1)=0$ and
+$F_{\Dx}=6\Dx-2\Dy$ gives $F_{\Dx}(1,-1)=8$, so
+\[
+  u_{p2}=\frac{x}{8}\e^{x-y}.
+\]
+Hence
+\[
+  u=\phi(3y+5x)+\psi(y-x)+\frac{x^3}{6}-\frac{y^3}{30}
+  +\frac{x}{8}\e^{x-y}.
+\]
+\end{examplebox}
+
+\begin{examplebox}[Problem 3: repeated operator but no resonance]
+Solve
+\[
+  (\Dx^2-2\Dx\Dy+\Dy^2)z=\e^{x+2y}.
+\]
+The operator is $(\Dx-\Dy)^2$, so the auxiliary root is $m=1$ twice:
+\[
+  z_c=\phi(y+x)+x\psi(y+x).
+\]
+For the PI, do not assume resonance just because the operator is a square. Check
+$F(a,b)$ at $a=1$, $b=2$:
+\[
+  F(1,2)=1-4+4=1\ne0.
+\]
+Therefore
+\[
+  z_p=\e^{x+2y},
+\]
+and
+\[
+  z=\phi(y+x)+x\psi(y+x)+\e^{x+2y}.
+\]
+Resonance would require $a=b$, for example $\e^{x+y}$.
+\end{examplebox}
+
+\begin{examplebox}[Problem 4: double resonance]
+Solve
+\[
+  (\Dx^2-4\Dx\Dy+4\Dy^2)z=\e^{2x+y}.
+\]
+Here $F=(\Dx-2\Dy)^2$. At $(a,b)=(2,1)$,
+\[
+  F(2,1)=0,\qquad F_{\Dx}(2,1)=0,\qquad F_{\Dx\Dx}=2.
+\]
+Thus
+\[
+  z_p=\frac{x^2}{2}\e^{2x+y},
+\]
+and the CF is the repeated-root form with $m=2$:
+\[
+  z=\phi(y+2x)+x\psi(y+2x)+\frac{x^2}{2}\e^{2x+y}.
+\]
+\end{examplebox}
+
+\begin{examplebox}[Problem 5: third order]
+Solve
+\[
+  (\Dx^3-3\Dx^2\Dy+4\Dy^3)z=\e^{x+2y}.
+\]
+Auxiliary equation:
+\[
+  m^3-3m^2+4=(m+1)(m-2)^2=0
+  \quad\Longrightarrow\quad m=-1,2,2.
+\]
+So
+\[
+  z_c=\Phi(y-x)+\Psi(y+2x)+x\Omega(y+2x).
+\]
+For the PI, $F(1,2)=1-6+32=27$, hence
+\[
+  z=\Phi(y-x)+\Psi(y+2x)+x\Omega(y+2x)+\frac{1}{27}\e^{x+2y}.
+\]
+\end{examplebox}
+
+\begin{examplebox}[Problem 6: particular integral only]
+Find a particular integral of
+\[
+  3u_{xx}-u_y=\e^x\sin(x+y).
+\]
+Shift the exponential:
+\[
+  u_p=\e^x\frac{1}{3(\Dx+1)^2-\Dy}\sin(x+y)
+  =\e^x\frac{1}{3\Dx^2+6\Dx+3-\Dy}\sin(x+y).
+\]
+On $\sin(x+y)$, $3\Dx^2+3\to0$, leaving
+\[
+  u_p=\e^x\frac{1}{6\Dx-\Dy}\sin(x+y).
+\]
+Using the integration rule with $m=1/6$ gives
+\[
+  u_p=-\frac15\e^x\cos(x+y).
+\]
+Because the homogeneous equation $3u_{xx}-u_y=0$ is first order in $y$, its general
+solution is not of the form $\phi(y+mx)+\psi(y+mx)$; the printed exercise is best
+read as a particular-integral exercise.
+\end{examplebox}
+
+\begin{examplebox}[Problem 7: trigonometric resonance]
+Solve
+\[
+  (\Dx^2-\Dy^2)z=\cos(x-y).
+\]
+Try $z_p=Ax\sin(x-y)$. Substitution gives $A=1/2$, so
+\[
+  z_p=\frac{x}{2}\sin(x-y).
+\]
+The CF is $\phi(y+x)+\psi(y-x)$, hence
+\[
+  z=\phi(y+x)+\psi(y-x)+\frac{x}{2}\sin(x-y).
+\]
+\textbf{Check.} $z_{xx}-z_{yy}=\cos(x-y)$.
+\end{examplebox}
+
+\begin{warnbox}[Note on the printed problem set]
+Problems 1, 3 and 5 of the slide problem set, as printed, contain first-order terms
+($u_y$ or $u_x$) rather than a full second-order principal part. For example,
+$3u_{xx}+4u_{xy}-u_y=0$ does not have a quadratic auxiliary equation in $m$; the
+first-order $u_y$ term breaks the homogeneity in $\Dx,\Dy$. If your lecturer intended
+$u_{yy}$ in place of $u_y$, replace the term and the standard method applies
+immediately. Always check the form of the equation before choosing a method.
+\end{warnbox}
+
+% ---------------------------------------------------------------------------
+\section{The exam recipe and formula card}
+
+\begin{methodbox}[A six-step recipe for any constant-coefficient problem]
+\begin{enumerate}
+  \item \textbf{Rewrite in operator form.} Replace $\partial/\partial x$ by $\Dx$ and
+        $\partial/\partial y$ by $\Dy$. Identify $F(\Dx,\Dy)$ and $f(x,y)$.
+  \item \textbf{Decide homogeneous or non-homogeneous.} If $f=0$, only the CF is
+        needed. If $f\ne0$, find both CF and PI.
+  \item \textbf{Find the CF.} Write the auxiliary equation ($m^2+k_1m+k_2=0$ for a
+        second-order homogeneous operator). Factor it. Use distinct, repeated, or
+        complex roots.
+  \item \textbf{Find the PI.} Classify the RHS:
+        exponential $\to$ divide by $F(a,b)$ (check zero!);
+        sine/cosine $\to$ replace second derivatives;
+        polynomial $\to$ undetermined coefficients;
+        product/general $\to$ shift or partial fractions.
+  \item \textbf{Add and simplify.} $u=u_c+u_p$. Keep the arbitrary functions; a PI
+        should contain none.
+  \item \textbf{Apply the conditions and verify.} Substitute the boundary/initial
+        data, solve for the arbitrary functions or constants, and check the final
+        answer in the original PDE.
+\end{enumerate}
+\end{methodbox}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.46\textwidth}p{0.46\textwidth}@{}}
+\toprule
+\textbf{Homogeneous: $F(\Dx,\Dy)u=0$} & \textbf{Non-homogeneous: $F(\Dx,\Dy)u=f$}\\
+\midrule
+Auxiliary equation $m^2+k_1m+k_2=0$ &
+General solution $u=u_c+u_p$\\[3pt]
+$m_1\ne m_2$: $\phi(y+m_1x)+\psi(y+m_2x)$ &
+Exponential: $\e^{ax+by}/F(a,b)$ if $F(a,b)\ne0$\\[3pt]
+$m_1=m_2=m$: $\phi(y+mx)+x\psi(y+mx)$ &
+Resonance: multiply by $x$, divide by $F_{\Dx}(a,b)$\\[3pt]
+$m=\alpha\pm\ii\beta$: $\phi(y+(\alpha+\ii\beta)x)+\psi(y+(\alpha-\ii\beta)x)$ &
+Sine/cosine: replace $\Dx^2\to-a^2$, $\Dx\Dy\to-ab$, $\Dy^2\to-b^2$\\[3pt]
+Higher multiplicity $r$: $\sum_{k=0}^{r-1}x^k\phi_k(y+mx)$ &
+Polynomial: undetermined coefficients (degree $n+2$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tipbox}[Ten-second checks before you hand in]
+\begin{itemize}
+  \item Did I include both arbitrary functions in the CF?
+  \item Did I add the PI to the CF, or did I stop at the PI?
+  \item Did I check $F(a,b)=0$ before dividing by it?
+  \item For a repeated root, did I include the $x$ factor?
+  \item Did I use $y+mx$, with the correct sign?
+  \item For sine/cosine, did I leave first-order derivatives alone?
+  \item Did I apply \emph{all} the boundary/initial conditions?
+  \item Can I substitute the final answer back into the PDE in one line?
+\end{itemize}
+\end{tipbox}
+
+\begin{keybox}[The three sentences that answer most exam questions]
+\begin{enumerate}
+  \item \textbf{Homogeneous:} ``The auxiliary equation has roots $m_1,m_2$, so the
+        complementary function is $\phi(y+m_1x)+\psi(y+m_2x)$.''
+  \item \textbf{Non-homogeneous:} ``A particular integral is obtained by applying the
+        inverse operator to the RHS; since $F(a,b)\ne0$, it is
+        $\e^{ax+by}/F(a,b)$.''
+  \item \textbf{Resonance:} ``Since $F(a,b)=0$, the forcing is a homogeneous solution;
+        multiply by $x$ and divide by $F_{\Dx}(a,b)$.''
+\end{enumerate}
+\end{keybox}
+
+\vfill
+\begin{center}
+{\small\color{slate}
+Summary prepared from the course notes \emph{Resolution of Second Order PDEs},
+\emph{Mathematics for Engineers III} (Unit II), and standard engineering-mathematics
+references. All worked answers were checked by substitution.}
+\end{center}
+
+\end{document}

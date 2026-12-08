@@ -1,0 +1,25 @@
+\contentsline {section}{\numberline {1}The big picture: what kind of problem is this?}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}The solution is always CF + PI}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}The three classical examples}{1}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Homogeneous equations: the complementary function}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Operators and the auxiliary equation}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}The three root cases}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Worked examples}{4}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Non-homogeneous equations: the particular integral}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}The inverse operator}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}The full set of inverse-operator rules}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Worked particular integrals}{7}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Resonance: when the denominator vanishes}{9}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Undetermined coefficients: a reliable alternative}{12}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Classification and characteristics}{13}{section.4}%
+\contentsline {subsection}{\numberline {4.1}The discriminant}{13}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Examples of classification}{14}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Why the classification matters}{15}{subsection.4.3}%
+\contentsline {section}{\numberline {5}From the general solution to a unique solution}{15}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Using boundary and initial conditions}{15}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}d'Alembert's formula for the wave equation}{15}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}When to use separation of variables instead}{16}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Worked problem set with answers}{17}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Quick answer table}{17}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Detailed solutions}{17}{subsection.6.2}%
+\contentsline {section}{\numberline {7}The exam recipe and formula card}{20}{section.7}%
